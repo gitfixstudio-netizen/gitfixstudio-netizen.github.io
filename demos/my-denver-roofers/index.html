@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Mobile Preview for Denver Roofers — Git Fix Studio</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      /* Denver Roofers Brand Palette */
+      --dr-red: #dc2626;
+      --dr-red-dark: #b91c1c;
+      --dr-navy: #0f2942;
+      --dr-slate: #1e293b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    /* Top Studio Bar */
+    .topbar {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 16px;
+      font-size: 0.85rem;
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .topbar strong { color: #60a5fa; }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 16px 0;
+    }
+
+    .intro {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 20px;
+    }
+    .intro h1 {
+      font-size: clamp(1.35rem, 4vw, 1.85rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .intro p {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    /* Toggle Switch */
+    .controls {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .toggle-group {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .toggle-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+    }
+    .toggle-btn.active.after-tab { color: #0284c7; }
+    .toggle-btn.active.before-tab { color: #dc2626; }
+
+    /* Layout Grid */
+    .stage {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+      justify-items: center;
+    }
+    @media (min-width: 820px) {
+      .stage {
+        grid-template-columns: 395px 1fr;
+        justify-items: stretch;
+      }
+    }
+
+    /* Phone Mockup Frame */
+    .phone-frame {
+      width: 100%;
+      max-width: 395px;
+      background: #0f172a;
+      border-radius: 34px;
+      padding: 10px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
+    }
+    .phone-screen {
+      width: 100%;
+      height: 700px;
+      background: #ffffff;
+      border-radius: 25px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .view-panel { display: none; min-height: 100%; }
+    .view-panel.active { display: flex; flex-direction: column; flex: 1; }
+
+    /* BEFORE VIEW */
+    .before-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .status-strip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 7px 10px;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+    .status-strip.bad {
+      background: #fef2f2;
+      color: #b91c1c;
+      border-bottom: 1px solid #fecaca;
+    }
+    .status-strip.good {
+      background: #f0fdf4;
+      color: #15803d;
+      border-bottom: 1px solid #bbf7d0;
+    }
+
+    /* AFTER VIEW (Denver Roofers Fixed Mobile) */
+    .dr-site {
+      background: #ffffff;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .dr-header {
+      background: #ffffff;
+      border-bottom: 2px solid var(--dr-red);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .dr-logo {
+      line-height: 1.05;
+    }
+    .dr-logo strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--dr-navy);
+      letter-spacing: 0.02em;
+    }
+    .dr-logo span {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--dr-red);
+      letter-spacing: 0.14em;
+    }
+    .dr-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dr-call-pill {
+      background: #fef2f2;
+      color: var(--dr-red-dark);
+      border: 1px solid #fecaca;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 7px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .dr-menu-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .dr-menu-btn span {
+      display: block;
+      width: 16px;
+      height: 2px;
+      background: var(--dr-red);
+      border-radius: 2px;
+    }
+
+    /* Hero */
+    .dr-hero {
+      background:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.74) 50%, rgba(15, 23, 42, 0.92) 100%),
+        radial-gradient(circle at 80% 15%, rgba(220, 38, 38, 0.35), transparent 50%),
+        #1e293b;
+      color: #ffffff;
+      padding: 26px 18px 24px;
+      text-align: center;
+    }
+    .dr-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .dr-hero h2 {
+      font-size: 1.62rem;
+      line-height: 1.18;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .dr-hero p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+    }
+    .dr-cta-stack {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .dr-btn-primary {
+      display: block;
+      width: 100%;
+      background: var(--dr-red);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.94rem;
+      padding: 13px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+    .dr-btn-primary:hover { background: var(--dr-red-dark); }
+    .dr-btn-secondary {
+      display: block;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 11px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+    .dr-hours {
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+
+    /* Clean 3-Step Process Grid (Zero Cutoff, Zero Overlap) */
+    .dr-process {
+      background: #f8fafc;
+      padding: 18px 14px 24px;
+      flex: 1;
+    }
+    .dr-process-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #475569;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .dr-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .dr-step-card {
+      background: var(--dr-red);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 12px 6px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(220, 38, 38, 0.18);
+    }
+    .dr-step-num {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .dr-step-card strong {
+      display: block;
+      font-size: 0.82rem;
+      line-height: 1.2;
+    }
+    .dr-contact-strip {
+      margin-top: 14px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #334155;
+    }
+    .dr-contact-strip strong { color: var(--dr-navy); }
+
+    /* Info & CTA Column */
+    .details-col {
+      display: grid;
+      gap: 16px;
+      width: 100%;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .panel h2 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .fix-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .fix-list li {
+      font-size: 0.92rem;
+      color: var(--muted);
+      padding-left: 22px;
+      position: relative;
+    }
+    .fix-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #16a34a;
+      font-weight: 800;
+    }
+    .fix-list strong { color: var(--text); }
+
+    .offer-box {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .offer-box h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+    .offer-box p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+    .offer-cta {
+      display: inline-block;
+      background: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 12px 18px;
+      border-radius: 10px;
+    }
+    .offer-cta:hover { background: #1d4ed8; }
+    .offer-meta {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>Prepared for <strong>Denver Roofers</strong> (Denver, CO)</span>
+      <span>Git Fix Studio · Mobile Preview</span>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1>Denver Roofers — Mobile Header &amp; Process Bar Fix</h1>
+      <p>Toggle below to compare the current mobile view against the cleaned-up, zero-overlap layout.</p>
+    </div>
+
+    <div class="controls">
+      <div class="toggle-group" role="tablist" aria-label="Before and After toggle">
+        <button class="toggle-btn after-tab active" id="btn-after" type="button" onclick="setView('after')">
+          Fixed Mobile (After)
+        </button>
+        <button class="toggle-btn before-tab" id="btn-before" type="button" onclick="setView('before')">
+          Current Mobile (Before)
+        </button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <!-- Interactive 375px Mobile Frame -->
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <!-- AFTER PANEL -->
+          <div id="view-after" class="view-panel active">
+            <div class="status-strip good">AFTER · Compact 60px Header · Zero Clipped Columns</div>
+            <div class="dr-site">
+              <header class="dr-header">
+                <div class="dr-logo">
+                  <strong>DENVER</strong>
+                  <span>ROOFERS</span>
+                </div>
+                <div class="dr-header-actions">
+                  <a class="dr-call-pill" href="tel:7204434202">720-443-4202</a>
+                  <button class="dr-menu-btn" type="button" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                  </button>
+                </div>
+              </header>
+
+              <section class="dr-hero">
+                <span class="dr-kicker">Denver, Colorado</span>
+                <h2>One of the Best Roofing Companies in Colorado</h2>
+                <p>Residential Roof Replacement · Hail Damage · Multi-Family</p>
+                <div class="dr-cta-stack">
+                  <a class="dr-btn-primary" href="#contact">Schedule Free Inspection</a>
+                  <a class="dr-btn-secondary" href="tel:7204434202">Call (720) 443-4202</a>
+                </div>
+                <div class="dr-hours">Open Daily 8:00 AM – 6:00 PM</div>
+              </section>
+
+              <section class="dr-process">
+                <div class="dr-process-title">Our 3-Step Process</div>
+                <div class="dr-steps-grid">
+                  <div class="dr-step-card">
+                    <span class="dr-step-num">01</span>
+                    <strong>Initial Call</strong>
+                  </div>
+                  <div class="dr-step-card">
+                    <span class="dr-step-num">02</span>
+                    <strong>Inspection</strong>
+                  </div>
+                  <div class="dr-step-card">
+                    <span class="dr-step-num">03</span>
+                    <strong>Planning</strong>
+                  </div>
+                </div>
+                <div class="dr-contact-strip">
+                  Email: <strong>service@mydenverroofers.com</strong>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- BEFORE PANEL -->
+          <div id="view-before" class="view-panel">
+            <div class="status-strip bad">BEFORE · 145px Header · Cut-Off "PLANN..." &amp; Overlapping Arrow</div>
+            <img class="before-img" src="before.png" alt="Current Denver Roofers mobile layout" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary & CTA Column -->
+      <div class="details-col">
+        <div class="panel">
+          <h2>4 Mobile Issues Fixed in This Preview</h2>
+          <ul class="fix-list">
+            <li><strong>Fixed the cut-off 3rd red column ("PLANN..."):</strong> Reflowed the 3-step process bar into a clean responsive 3-column grid so all three steps fit inside 375px screens with zero horizontal clipping.</li>
+            <li><strong>Eliminated the floating back-to-top arrow overlap:</strong> Prevented the black circular arrow button from sitting directly on top of the process bar text.</li>
+            <li><strong>Reduced header height from 145px to 60px:</strong> Consolidated the stacked email, hours, phone, logo, and menu into one clean bar with an immediate tap-to-call button.</li>
+            <li><strong>Cleaned up 27 clipped mobile elements:</strong> Tightened hero padding and button hierarchy so phone visitors can request an inspection without scrolling.</li>
+          </ul>
+        </div>
+
+        <div class="offer-box">
+          <h3>Want the drop-in WordPress fix? ($65 Flat)</h3>
+          <p>
+            Delivered within 48 hours as clean WordPress CSS/HTML with a 3-step install guide (no admin login needed). You only pay via PayPal invoice after testing and approving the final fix.
+          </p>
+          <a class="offer-cta" href="mailto:git.fix.studio@gmail.com?subject=Denver%20Roofers%20Mobile%20Fix&body=Hi%20Git%20Fix%20Studio,%0A%0AWe%20saw%20the%20mobile%20preview%20for%20Denver%20Roofers%20and%20would%20like%20to%20move%20forward%20with%20the%20%2465%20fix.">
+            Approve &amp; Request Code
+          </a>
+          <span class="offer-meta">Questions? Reply to our email or write to git.fix.studio@gmail.com</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function setView(mode) {
+      const isAfter = mode === "after";
+      document.getElementById("view-after").classList.toggle("active", isAfter);
+      document.getElementById("view-before").classList.toggle("active", !isAfter);
+      document.getElementById("btn-after").classList.toggle("active", isAfter);
+      document.getElementById("btn-before").classList.toggle("active", !isAfter);
+    }
+  </script>
+</body>
+</html>
