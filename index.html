@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git Fix Studio — 48-Hour Mobile &amp; Landing Page Fixes</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .brand span { color: var(--accent); }
+    .nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .hero { padding: 64px 0 48px; }
+    .badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 5vw, 2.9rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+    .cta {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 10px;
+    }
+    .cta:hover { background: var(--accent-dark); }
+    .note {
+      display: block;
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    section { padding: 40px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.4rem; margin-bottom: 20px; letter-spacing: -0.02em; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 { font-size: 1.02rem; margin-bottom: 8px; }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+    .steps { display: grid; gap: 12px; }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .step strong { color: var(--accent); margin-right: 6px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a { color: var(--text); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">Git Fix <span>Studio</span></div>
+      <a href="mailto:git.fix.studio@gmail.com?subject=48-Hour%20Fix%20Request">git.fix.studio@gmail.com</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="badge">$65 Flat · 48-Hour Turnaround · Pay Only After Preview</div>
+      <h1>Clean mobile &amp; landing page fixes without agencies or calls.</h1>
+      <p class="lead">
+        Broken mobile layouts, sideways scrolling, and buried buttons quietly cost you leads.
+        We deliver clean, drop-in HTML/CSS fixes for Shopify, WordPress, and static sites in 48 hours.
+      </p>
+      <a class="cta" href="mailto:git.fix.studio@gmail.com?subject=Website%20Fix%20Request&body=Hi%20Git%20Fix%20Studio,%0A%0AWebsite%20URL:%20%0APlatform%20(Shopify/WordPress/Other):%20%0AIssue%20to%20fix:%20">
+        Request a Fix ($65 Flat)
+      </a>
+      <span class="note">Async-only via email. You test the live preview first, then pay via PayPal invoice.</span>
+    </div>
+
+    <section>
+      <h2>What We Fix</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Mobile Overflow &amp; Alignment</h3>
+          <p>Eliminate horizontal scrolling, cut-off buttons, overlapping text, and broken sticky headers on phone screens.</p>
+        </div>
+        <div class="card">
+          <h3>Hero &amp; CTA Clarity</h3>
+          <p>Restructure your above-the-fold headline, spacing, and primary button so visitors immediately know what to click.</p>
+        </div>
+        <div class="card">
+          <h3>Tables, Pricing &amp; Forms</h3>
+          <p>Make squished pricing tables, contact forms, and checkout blocks cleanly readable and tappable on mobile.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div class="step"><strong>01.</strong> Email your page URL and the mobile or layout issue you want fixed.</div>
+        <div class="step"><strong>02.</strong> Within 48 hours, we send you a live preview link to test on your own phone.</div>
+        <div class="step"><strong>03.</strong> Once you approve the preview, you pay $65 via PayPal invoice and receive the clean drop-in code plus a 3-step install guide.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Git Fix Studio · Drop-In Front-End Fixes</span>
+    <a href="mailto:git.fix.studio@gmail.com">git.fix.studio@gmail.com</a>
+  </footer>
+</body>
+</html>
